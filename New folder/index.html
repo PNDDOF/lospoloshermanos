@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los Pollos Hermanos</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#/home" class="brand">
+    <div class="wm">LOS POLLOS<small>HERMANOS</small></div>
+  </a>
+  <div class="links"><a href="#/home">Home</a><a href="#/menu">3D Menu</a><a href="#/foryou">For You</a><a href="#/builder">Meal Builder</a><a href="#/assistant">Order Assistant</a><a href="#/tracking">Tracking</a><a href="#/loyalty">Rewards</a></div>
+  <button class="cartbtn" onclick="toggleCart(true)">🛒 Cart<b id="cartCount">0</b></button>
+</div></nav>
+
+<main id="pages"><section class="page" id="page-home"><div class="hero"><div class="wrap">
+  <div>
+    <img class="hero-logo" src="logo.png" alt="Los Pollos Hermanos">
+    <h1>LOS POLLOS <span>HERMANOS</span></h1>
+    <div class="cta"><a class="btn" href="#/menu">Explore the menu</a><a class="btn ghost" href="#/assistant">Build my meal with AI</a></div>
+    <div class="stats"><div><b>30 min</b>avg. delivery</div><div><b>7</b>smart features</div><div><b>12pm–2am</b>open daily</div></div>
+  </div>
+  <div class="stage"><div class="ring" id="ring"></div></div>
+</div></div><div class="wrap" style="padding-bottom:70px"><div class="feats" id="feats"></div></div></section>
+
+<section class="page" id="page-menu"><div class="wrap">
+  <h2 class="sec-title">Interactive 3D Menu</h2>
+  <p class="sec-sub">Move your mouse over a card and tilt the food in 3D. Tap a category to filter.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="menuGrid"></div>
+</div></section>
+
+<section class="page" id="page-foryou"><div class="wrap two">
+  <div class="panel">
+    <span class="tag-ai">AI</span>
+    <h2 class="sec-title" style="font-size:30px">Tell us your taste</h2>
+    <p class="sec-sub" style="margin-bottom:0">Our recommender learns from your preferences and your past orders.</p>
+    <label>Spice level: <span id="spiceLbl">Medium</span></label>
+    <input type="range" id="spice" min="0" max="3" value="1">
+    <label>What do you like?</label>
+    <div class="pillrow" id="likes"></div>
+    <label>Max budget per item (EGP): <span id="budLbl">150</span></label>
+    <input type="range" id="bud" min="30" max="300" step="10" value="150">
+  </div>
+  <div class="panel">
+    <span class="tag-ai">AI RECOMMENDS</span>
+    <h2 class="sec-title" style="font-size:30px">Picked for you</h2>
+    <div id="recs"></div>
+  </div>
+</div></section>
+
+<section class="page" id="page-builder"><div class="wrap">
+  <h2 class="sec-title">Personalized Meal Builder</h2>
+  <p class="sec-sub">Create your own combo: pick a main, a sauce, a side and a drink. Combos get 10% off.</p>
+  <div class="panel two">
+    <div id="bSteps"></div>
+    <div>
+      <h3 style="color:var(--y);font-size:22px">Your combo</h3>
+      <div id="bSummary" style="margin-top:14px"></div>
+      <div class="total"><span>Total</span><span id="bTotal">0 EGP</span></div>
+      <button class="btn" style="width:100%;margin-top:14px" onclick="addCombo()">Add combo to cart</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="page" id="page-assistant"><div class="wrap two">
+  <div class="panel">
+    <span class="tag-ai">AI</span>
+    <h2 class="sec-title" style="font-size:30px">Order Assistant</h2>
+    <p class="sec-sub" style="margin-bottom:0">Tell us your budget and appetite. We build the best meal for you.</p>
+    <label>Total budget (EGP)</label><input type="number" id="aBudget" value="400" min="50">
+    <label>People</label><input type="number" id="aPeople" value="2" min="1" max="10">
+    <label>Appetite</label>
+    <div class="pillrow" id="aApp"></div>
+    <button class="btn" style="margin-top:20px;width:100%" onclick="runAssistant()">Build my meal</button>
+  </div>
+  <div class="panel"><h2 class="sec-title" style="font-size:30px">Your plan</h2><div id="aOut" style="color:#d3b4b0">Fill in the form and press the button.</div></div>
+</div></section>
+
+<section class="page" id="page-tracking"><div class="wrap">
+  <h2 class="sec-title">Real-Time Order Tracking</h2>
+  <p class="sec-sub">Follow your order from the kitchen to your door. (Demo: stages advance every few seconds.)</p>
+  <div id="orders"></div>
+</div></section>
+
+<section class="page" id="page-loyalty"><div class="wrap two">
+  <div class="panel">
+    <span class="tag-ai">SMART LOYALTY</span>
+    <div class="tier" id="tier">Bronze</div>
+    <div class="pts"><span id="pts">0</span> <small style="font-size:16px">points</small></div>
+    <div class="bar"><i id="tierBar"></i></div>
+    <p id="tierNote" style="font-size:13px;color:#d3b4b0"></p>
+    <p style="font-size:13px;color:#d3b4b0;margin-top:10px">Earn 1 point for every 10 EGP. Redeem 100 points for a 20 EGP credit.</p>
+    <p style="margin-top:10px">Credit: <b id="credit">0</b> EGP</p>
+    <button class="btn" style="margin-top:12px" onclick="redeem()">Redeem 100 pts</button>
+  </div>
+  <div class="panel"><h2 class="sec-title" style="font-size:30px">Deals for you</h2><p class="sec-sub" id="dealNote" style="margin-bottom:0"></p><div id="deals"></div></div>
+</div></section>
+
+</main>
+<footer class="site"><img class="foot-logo" src="logo.png" alt="Los Pollos Hermanos"><br>© 2026 Los Pollos Hermanos. All rights reserved.</footer>
+
+<!-- cart -->
+<aside class="drawer" id="drawer">
+  <header><h3 style="color:var(--y)">Your cart</h3><button class="x" onclick="toggleCart(false)">×</button></header>
+  <div class="body" id="cartBody"></div>
+  <footer>
+    <input id="cName" placeholder="Your name" style="margin-bottom:8px">
+    <input id="cAddr" placeholder="Delivery address" style="margin-bottom:12px">
+    <div class="row"><span>Subtotal</span><span id="sub">0</span></div>
+    <div class="row"><span>Delivery (free over 300)</span><span id="del">0</span></div>
+    <div class="row"><span>Loyalty credit</span><span id="cr">0</span></div>
+    <div class="row" style="font-weight:800;font-size:18px"><span>Total</span><span id="tot">0 EGP</span></div>
+    <button class="btn" style="width:100%;margin-top:12px" onclick="checkout()">Place order</button>
+  </footer>
+</aside>
+
+<!-- chat -->
+<button class="fab" onclick="toggleChat()" aria-label="Chat">💬</button>
+<div class="chat" id="chat">
+  <header><span>🍗 Pollo, your AI assistant</span><button class="x" style="font-size:20px" onclick="toggleChat()">×</button></header>
+  <div class="msgs" id="msgs"></div>
+  <div class="quick" id="quick"></div>
+  <form id="chatForm"><input id="chatIn" placeholder="Ask about the menu, prices, delivery..." autocomplete="off"><button class="btn sm">Send</button></form>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
